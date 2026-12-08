@@ -4,7 +4,7 @@ Per-node benchmark results collected during scheduled maintenance of the
 [Wulver](https://hpc.njit.edu) cluster at NJIT, and an interactive dashboard
 for spotting nodes whose numbers are off.
 
-**Live dashboard:** https://absrocks.github.io/wulver-maintenance/
+**Live dashboard:** https://arcs-njit-edu.github.io/wulver-maintenance/
 
 ## What the dashboard shows
 
