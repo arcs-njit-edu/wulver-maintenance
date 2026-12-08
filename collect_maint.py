@@ -9,7 +9,8 @@ Usage:
 Input layout (per maintenance month, any nesting):
     gromacs*/.../gmx_performance*.json | gmx_performance*.csv
     hpcg*/hpcg_gflops_results.json
-    numa*/numa_stream_results.json           (topology + STREAM per NUMA domain, CPU nodes)
+    numa/numa_stream_results.json            (topology + STREAM per NUMA domain, general partition)
+    numa_<partition>/numa_stream_results.json  (same for another partition, e.g. numa_gpu; split by node type)
     nccl*/nccl_performance*.json  (+ nccl<job>_<node>_<task>.err for node mapping)
                                   or raw nccl*.out files
     torch*/torch<job>_<node>_<task>.out        (torch-comm.py output)
@@ -37,6 +38,7 @@ PERIODS = [
     ("Sep-Slurm",   "2026-09-22", "Sep 22, 2026 — Emergency (Slurm)", "2026-09-22"),
     ("Oct-maint",   "2026-10-13", "Oct 13, 2026 — Scheduled",      "2026-10-13"),
     ("Nov-maint",   "2026-11-10", "Nov 10, 2026 — Scheduled",      "2026-11-10"),
+    ("Dec-maint",   "2026-12-08", "Dec 8, 2026 — Scheduled",       "2026-12-08"),
 ]
 
 NODE_RE = re.compile(r"_(n\d{4})_(\d+)\.(out|err)$")
@@ -119,6 +121,7 @@ def load_numa(path):
             "triad_spread_pct": r.get("triad_spread_pct"),
             "triad_node": r.get("triad_node_gbps"),
             "copy_node": r.get("copy_node_gbps"),
+            "node_type": r.get("node_type", "cpu"),
             "numa_nodes": r.get("numa_nodes"),
             "mem_min_gb": min(mems) if mems else None,
             "issues": len(r.get("issues") or []),
@@ -520,8 +523,20 @@ def collect_period(folder, pid):
         mj = [f for f in fjson if f.startswith("numa_stream")]
         if mj:
             src = os.path.join(root, mj[0])
-            add_test(tests, "numa_cpu", "NUMA / STREAM (CPU nodes)", NUMA_METRICS, load_numa(src),
-                     variant="cpu", source=os.path.relpath(src, folder), group="NUMA")
+            # numa/ is the general partition, numa_<partition>/ any other one
+            m = re.match(r"numa_(.+)$", os.path.basename(root))
+            partition = m.group(1) if m else "general"
+            by_type = OrderedDict()
+            for row in load_numa(src):
+                by_type.setdefault(row["node_type"], []).append(row)
+            # One test per node type, like the other GPU tests, so A100 nodes are compared with A100 nodes
+            for node_type, rows in by_type.items():
+                names = {"cpu": "CPU", "a100": "A100", "mig": "MIG", "l40": "L40"}
+                key, label = f"numa_{node_type}", f"NUMA / STREAM ({names.get(node_type, node_type)} nodes)"
+                if partition not in ("general", "gpu"):
+                    key, label = f"numa_{partition}_{node_type}", f"NUMA / STREAM ({partition}, {names.get(node_type, node_type)} nodes)"
+                add_test(tests, key, label, NUMA_METRICS, rows, variant=node_type,
+                         source=os.path.relpath(src, folder), group="NUMA")
             continue
 
         # NCCL
@@ -575,6 +590,7 @@ def main():
     ap.add_argument("--out", default="data")
     args = ap.parse_args()
 
+    os.makedirs(args.out, exist_ok=True)
     index = []
     for folder, pid, label, date in PERIODS:
         src = os.path.join(args.raw, folder)

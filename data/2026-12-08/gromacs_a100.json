@@ -1,0 +1,122 @@
+{
+ "test": "gromacs_a100",
+ "label": "GROMACS (A100)",
+ "group": "GROMACS",
+ "variant": "a100",
+ "metrics": [
+  {
+   "key": "ns_per_day",
+   "label": "Performance (ns/day)",
+   "higher_is_better": true,
+   "primary": true
+  },
+  {
+   "key": "hour_per_ns",
+   "label": "Hour / ns",
+   "higher_is_better": false
+  }
+ ],
+ "source": "gromacs_a100/gmx_performance_a100.json",
+ "rows": [
+  {
+   "node": "n0003",
+   "ns_per_day": 133.44,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0004",
+   "ns_per_day": 133.685,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0005",
+   "ns_per_day": 133.535,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0024",
+   "ns_per_day": 133.439,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0025",
+   "ns_per_day": 135.144,
+   "hour_per_ns": 0.178
+  },
+  {
+   "node": "n0026",
+   "ns_per_day": 132.871,
+   "hour_per_ns": 0.181
+  },
+  {
+   "node": "n0027",
+   "ns_per_day": 133.87,
+   "hour_per_ns": 0.179
+  },
+  {
+   "node": "n0028",
+   "ns_per_day": 135.138,
+   "hour_per_ns": 0.178
+  },
+  {
+   "node": "n0045",
+   "ns_per_day": 135.202,
+   "hour_per_ns": 0.178
+  },
+  {
+   "node": "n0046",
+   "ns_per_day": 133.593,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0047",
+   "ns_per_day": 133.458,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0048",
+   "ns_per_day": 135.45,
+   "hour_per_ns": 0.177
+  },
+  {
+   "node": "n0049",
+   "ns_per_day": 133.579,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0066",
+   "ns_per_day": 132.943,
+   "hour_per_ns": 0.181
+  },
+  {
+   "node": "n0067",
+   "ns_per_day": 133.576,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0068",
+   "ns_per_day": 135.021,
+   "hour_per_ns": 0.178
+  },
+  {
+   "node": "n0069",
+   "ns_per_day": 133.587,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0088",
+   "ns_per_day": 133.879,
+   "hour_per_ns": 0.179
+  },
+  {
+   "node": "n0090",
+   "ns_per_day": 133.663,
+   "hour_per_ns": 0.18
+  },
+  {
+   "node": "n0092",
+   "ns_per_day": 133.662,
+   "hour_per_ns": 0.18
+  }
+ ]
+}
