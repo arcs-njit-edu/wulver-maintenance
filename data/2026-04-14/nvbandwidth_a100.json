@@ -117,18 +117,6 @@
   },
   {
    "node": "n0028",
-   "host_to_device_memcpy_ce": 102.33,
-   "device_to_host_memcpy_ce": 103.54,
-   "host_to_device_bidirectional_memcpy_ce": 59.39,
-   "device_to_host_bidirectional_memcpy_ce": 83.33,
-   "device_to_device_memcpy_read_ce": null,
-   "errors": 1,
-   "error_tests": [
-    "device_to_device_memcpy_read_ce"
-   ]
-  },
-  {
-   "node": "n0028",
    "host_to_device_memcpy_ce": 101.45,
    "device_to_host_memcpy_ce": 104.03,
    "host_to_device_bidirectional_memcpy_ce": 59.32,
@@ -145,18 +133,6 @@
    "device_to_host_memcpy_ce": 103.76,
    "host_to_device_bidirectional_memcpy_ce": 59.22,
    "device_to_host_bidirectional_memcpy_ce": 83.3,
-   "device_to_device_memcpy_read_ce": null,
-   "errors": 1,
-   "error_tests": [
-    "device_to_device_memcpy_read_ce"
-   ]
-  },
-  {
-   "node": "n0046",
-   "host_to_device_memcpy_ce": 102.06,
-   "device_to_host_memcpy_ce": 106.5,
-   "host_to_device_bidirectional_memcpy_ce": 59.24,
-   "device_to_host_bidirectional_memcpy_ce": 83.31,
    "device_to_device_memcpy_read_ce": null,
    "errors": 1,
    "error_tests": [
@@ -237,34 +213,10 @@
   },
   {
    "node": "n0068",
-   "host_to_device_memcpy_ce": 102.64,
-   "device_to_host_memcpy_ce": 105.21,
-   "host_to_device_bidirectional_memcpy_ce": 59.25,
-   "device_to_host_bidirectional_memcpy_ce": 83.29,
-   "device_to_device_memcpy_read_ce": null,
-   "errors": 1,
-   "error_tests": [
-    "device_to_device_memcpy_read_ce"
-   ]
-  },
-  {
-   "node": "n0068",
    "host_to_device_memcpy_ce": 103.78,
    "device_to_host_memcpy_ce": 103.23,
    "host_to_device_bidirectional_memcpy_ce": 59.3,
    "device_to_host_bidirectional_memcpy_ce": 83.34,
-   "device_to_device_memcpy_read_ce": null,
-   "errors": 1,
-   "error_tests": [
-    "device_to_device_memcpy_read_ce"
-   ]
-  },
-  {
-   "node": "n0069",
-   "host_to_device_memcpy_ce": 102.25,
-   "device_to_host_memcpy_ce": 102.45,
-   "host_to_device_bidirectional_memcpy_ce": 59.39,
-   "device_to_host_bidirectional_memcpy_ce": 83.3,
    "device_to_device_memcpy_read_ce": null,
    "errors": 1,
    "error_tests": [

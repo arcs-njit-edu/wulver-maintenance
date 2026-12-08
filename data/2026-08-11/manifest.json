@@ -9,7 +9,7 @@
    "label": "HPCG (CPU nodes)",
    "group": "HPCG",
    "variant": "cpu",
-   "nodes": 97,
+   "nodes": 96,
    "file": "hpcg_cpu.json"
   },
   {

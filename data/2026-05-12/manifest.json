@@ -5,35 +5,11 @@
  "source_folder": "May-maint",
  "tests": [
   {
-   "key": "nccl_a100",
-   "label": "NCCL all_reduce (A100)",
-   "group": "NCCL",
-   "variant": "a100",
-   "nodes": 18,
-   "file": "nccl_a100.json"
-  },
-  {
-   "key": "hpcg_cpu",
-   "label": "HPCG (CPU nodes)",
-   "group": "HPCG",
-   "variant": "cpu",
-   "nodes": 97,
-   "file": "hpcg_cpu.json"
-  },
-  {
-   "key": "gromacs_a100",
-   "label": "GROMACS (A100)",
-   "group": "GROMACS",
-   "variant": "a100",
-   "nodes": 19,
-   "file": "gromacs_a100.json"
-  },
-  {
    "key": "gromacs_mig_mixed",
    "label": "GROMACS (MIG MIXED)",
    "group": "GROMACS",
    "variant": "mig_mixed",
-   "nodes": 6,
+   "nodes": 4,
    "file": "gromacs_mig_mixed.json"
   },
   {
@@ -51,6 +27,14 @@
    "variant": "mig_20g",
    "nodes": 4,
    "file": "gromacs_mig_20g.json"
+  },
+  {
+   "key": "gromacs_a100",
+   "label": "GROMACS (A100)",
+   "group": "GROMACS",
+   "variant": "a100",
+   "nodes": 19,
+   "file": "gromacs_a100.json"
   },
   {
    "key": "gromacs_l40",
@@ -75,6 +59,22 @@
    "variant": "l40",
    "nodes": 4,
    "file": "nccl_l40.json"
+  },
+  {
+   "key": "hpcg_cpu",
+   "label": "HPCG (CPU nodes)",
+   "group": "HPCG",
+   "variant": "cpu",
+   "nodes": 97,
+   "file": "hpcg_cpu.json"
+  },
+  {
+   "key": "nccl_a100",
+   "label": "NCCL all_reduce (A100)",
+   "group": "NCCL",
+   "variant": "a100",
+   "nodes": 18,
+   "file": "nccl_a100.json"
   },
   {
    "key": "nvbandwidth_a100",

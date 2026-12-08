@@ -19,7 +19,7 @@
    "label": "Sep 22, 2026 \u2014 Emergency (Slurm)",
    "date": "2026-09-22",
    "tests": 8,
-   "nodes": 167
+   "nodes": 166
   },
   {
    "id": "2026-09-08",
@@ -33,14 +33,14 @@
    "label": "Aug 11, 2026 \u2014 Scheduled",
    "date": "2026-08-11",
    "tests": 2,
-   "nodes": 99
+   "nodes": 98
   },
   {
    "id": "2026-07-14",
    "label": "Jul 14, 2026 \u2014 Scheduled",
    "date": "2026-07-14",
    "tests": 7,
-   "nodes": 159
+   "nodes": 155
   },
   {
    "id": "2026-06-09",
@@ -54,14 +54,14 @@
    "label": "May 12, 2026 \u2014 Scheduled",
    "date": "2026-05-12",
    "tests": 10,
-   "nodes": 185
+   "nodes": 183
   },
   {
    "id": "2026-04-14",
    "label": "Apr 14, 2026 \u2014 Scheduled",
    "date": "2026-04-14",
    "tests": 6,
-   "nodes": 88
+   "nodes": 84
   },
   {
    "id": "2026-03-10",

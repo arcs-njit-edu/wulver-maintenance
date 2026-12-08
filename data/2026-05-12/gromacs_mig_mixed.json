@@ -34,16 +34,6 @@
    "hour_per_ns": 0.557
   },
   {
-   "node": "n0089",
-   "ns_per_day": 43.094,
-   "hour_per_ns": 0.557
-  },
-  {
-   "node": "n0091",
-   "ns_per_day": 43.051,
-   "hour_per_ns": 0.557
-  },
-  {
    "node": "n0091",
    "ns_per_day": 43.051,
    "hour_per_ns": 0.557
